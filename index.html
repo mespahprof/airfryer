@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#121110">
+  <meta name="description" content="دليل استخدام ومساعد مطبخ تفاعلي لقلاية سوناي الهوائية Cook Master Pro Digital (MAR-711) بسعة 7 لتر و2000 واط — يعمل بدون إنترنت.">
+  <meta name="author" content="محمد مصباح - mespah.com">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="سوناي MAR-711">
+
+  <title>سوناي MAR-711 — دليل الطهي ومساعد المطبخ التفاعلي</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <!-- خط عربي واضح مع Fallback سريع للنظام عند العمل بدون إنترنت -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  </noscript>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sonai_mar711_theme_v1');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4f0' : '#121110');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+  <!-- الشريط العلوي للجوال واللوحي -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <img src="./icons/icon.svg" alt="" class="brand-logo" width="36" height="36">
+      <div class="brand-text">
+        <span class="brand-title">سوناي MAR-711</span>
+        <span class="brand-sub" id="topbar-subtitle">Cook Master Pro • 7L / 2000W</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <!-- مؤشر المؤقت المصغر يظهر عند عمل المؤقت في قسم آخر -->
+      <button type="button" class="mini-timer-pill" id="mini-timer-pill" hidden aria-label="العودة للمؤقت الذكي">
+        <span class="mini-dot" aria-hidden="true"></span>
+        <span id="mini-timer-text">00:00</span>
+      </button>
+
+      <!-- حالة الاتصال بدون إنترنت -->
+      <span class="offline-badge" id="offline-badge" hidden title="يعمل من الذاكرة المحلية بدون إنترنت">بدون نت</span>
+
+      <!-- زر تبديل الوضع الفاتح / الداكن -->
+      <button type="button" class="icon-btn theme-toggle-btn" id="btn-theme-top" aria-label="تبديل إلى الوضع الفاتح" title="تبديل المظهر">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+
+      <!-- زر تثبيت التطبيق PWA -->
+      <button type="button" class="icon-btn" id="btn-install-top" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- القائمة الجانبية على سطح المكتب -->
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-header">
+        <img src="./icons/icon.svg" alt="شعار قلاية سوناي MAR-711" class="brand-logo" width="44" height="44">
+        <div>
+          <div class="brand-title">سوناي MAR-711</div>
+          <div class="brand-sub">مساعد المطبخ الذكي</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="أقسام الدليل">
+        <!-- تُبنى ديناميكياً من app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-secondary btn-block theme-toggle-btn" id="btn-theme-side" aria-label="تبديل إلى الوضع الفاتح">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">الوضع الفاتح</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btn-install-side" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          تثبيت التطبيق على جهازك
+        </button>
+        <div class="sidebar-spec-chip">
+          <span>7 لتر</span>
+          <span>•</span>
+          <span>2000 واط</span>
+          <span>•</span>
+          <span>65–200°C</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- بانر تنبيه تحديث Service Worker -->
+      <div class="update-banner" id="update-banner" hidden role="status">
+        <span>يتوفر تحديث جديد للدليل.</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-reload-app">تحديث الآن</button>
+      </div>
+
+      <!-- حالة التحميل -->
+      <div id="loading-state" class="state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري تحميل بيانات قلاية سوناي MAR-711...</p>
+      </div>
+
+      <!-- حالة الخطأ -->
+      <div id="error-state" class="state-card state-error" hidden role="alert">
+        <p id="error-message">تعذّر تحميل البيانات.</p>
+        <button type="button" class="btn btn-primary" id="btn-retry-load">إعادة المحاولة</button>
+      </div>
+
+      <!-- 1. الرئيسية -->
+      <section class="view" id="view-home" data-view="home" hidden aria-labelledby="home-heading">
+        <div id="home-container"></div>
+      </section>
+
+      <!-- 2. دليل الطهي التفاعلي -->
+      <section class="view" id="view-cooking" data-view="cooking" hidden aria-labelledby="cooking-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="cooking-heading" class="section-title">دليل الطهي التفاعلي</h1>
+            <p class="section-subtitle">ابحث عن الأكلة، احسب الوقت حسب الكمية، وابدأ المؤقت بضغطة واحدة.</p>
+          </div>
+          <span class="count-badge" id="cooking-count">0 أكلة</span>
+        </div>
+
+        <div class="search-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="cooking-search" class="search-input" placeholder="ابحث عن بطاطس، دجاج، كيك، مكسرات..." autocomplete="off" aria-label="بحث في دليل الطهي">
+            <button type="button" id="cooking-search-clear" class="search-clear" hidden aria-label="مسح البحث">×</button>
+          </div>
+
+          <div class="filter-pills" id="cooking-filters" role="tablist" aria-label="تصنيفات الطعام">
+            <!-- تُملأ ديناميكياً -->
+          </div>
+        </div>
+
+        <div class="cards-grid cooking-grid" id="cooking-grid"></div>
+      </section>
+
+      <!-- 3. المؤقت الذكي -->
+      <section class="view" id="view-timer" data-view="timer" hidden aria-labelledby="timer-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="timer-heading" class="section-title">المؤقت الذكي</h1>
+            <p class="section-subtitle">يعمل بدقة حتى لو أغلقت الشاشة أو حدّثت الصفحة، مع تنبيه صوتي واهتزاز.</p>
+          </div>
+        </div>
+
+        <!-- بانر تنبيه منتصف الوقت / الانتهاء -->
+        <div id="timer-alert-banner" class="timer-alert-banner" hidden role="alert" aria-live="assertive">
+          <div class="timer-alert-content">
+            <strong id="timer-alert-title">تنبيه!</strong>
+            <p id="timer-alert-body"></p>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-dismiss-alert">حسناً</button>
+        </div>
+
+        <div class="timer-layout">
+          <div class="card timer-display-card">
+            <div class="timer-active-meta">
+              <span class="timer-label-pill" id="timer-label-display">ضبط يدوي</span>
+              <span class="timer-temp-pill" id="timer-temp-badge">180°C</span>
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="timer-ring-bg" cx="120" cy="120" r="104"/>
+                <circle class="timer-ring-progress" id="timer-ring-progress" cx="120" cy="120" r="104" stroke-dasharray="653.45" stroke-dashoffset="0"/>
+              </svg>
+              <div class="timer-ring-center">
+                <div class="timer-clock" id="timer-clock" aria-live="off">15:00</div>
+                <div class="timer-status-text" id="timer-status-text">جاهز للبدء</div>
+                <div class="timer-shake-note" id="timer-shake-indicator" hidden>
+                  ↻ تنبيه تحريك في منتصف الوقت
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-main-controls">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-timer-start">
+                تشغيل المؤقت
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="btn-timer-pause" hidden>
+                إيقاف مؤقت
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" id="btn-timer-reset">
+                إعادة ضبط
+              </button>
+            </div>
+
+            <div class="timer-quick-actions">
+              <button type="button" class="btn btn-amber-soft btn-sm" id="btn-preheat">
+                🔥 تسخين مسبق 3 دقائق
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-add-minute">
+                +1 دقيقة
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-test-sound">
+                🔊 تجربة الصوت
+              </button>
+            </div>
+            <p class="section-subtitle" style="margin:2px 0 0;font-size:0.78rem;text-align:center;">
+              تنبيه: بعض الهواتف قد توقف صوت المتصفح عند قفل الشاشة؛ اعتمد دائماً على جرس القلاية الأساسي.
+            </p>
+          </div>
+
+          <div class="card timer-controls-card">
+            <h2 class="card-title">إعدادات الطهي</h2>
+
+            <label class="field-label" for="timer-preset-select">اختر برنامجاً جاهزاً أو أكلة</label>
+            <select id="timer-preset-select" class="select-input">
+              <option value="">— ضبط يدوي حر —</option>
+            </select>
+
+            <div class="control-block">
+              <div class="control-head">
+                <label class="field-label" for="timer-temp-range">درجة الحرارة</label>
+                <span class="control-value"><strong id="timer-temp-val">180</strong>°C</span>
+              </div>
+              <div class="stepper-row">
+                <button type="button" class="step-btn" data-target="temp" data-delta="-5" aria-label="تقليل الحرارة 5 درجات">−5</button>
+                <input type="range" id="timer-temp-range" class="range-input" min="65" max="200" step="5" value="180">
+                <button type="button" class="step-btn" data-target="temp" data-delta="5" aria-label="زيادة الحرارة 5 درجات">+5</button>
+              </div>
+              <div class="range-hints"><span>65°C</span><span>200°C</span></div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-head">
+                <label class="field-label" for="timer-min-range">الوقت (بالدقائق)</label>
+                <span class="control-value"><strong id="timer-min-val">15</strong> دقيقة</span>
+              </div>
+              <div class="stepper-row">
+                <button type="button" class="step-btn" data-target="min" data-delta="-1" aria-label="تقليل الوقت دقيقة">−1</button>
+                <input type="range" id="timer-min-range" class="range-input" min="1" max="60" step="1" value="15">
+                <button type="button" class="step-btn" data-target="min" data-delta="1" aria-label="زيادة الوقت دقيقة">+1</button>
+              </div>
+              <div class="range-hints"><span>1 دقيقة</span><span>60 دقيقة</span></div>
+            </div>
+
+            <label class="switch-row" for="timer-shake-toggle">
+              <input type="checkbox" id="timer-shake-toggle">
+              <span>تفعيل تنبيه التحريك / التقليب في منتصف الوقت</span>
+            </label>
+
+            <label class="switch-row" for="timer-sound-toggle">
+              <input type="checkbox" id="timer-sound-toggle" checked>
+              <span>تنبيه صوتي واهتزاز عند التنبيهات</span>
+            </label>
+
+            <p class="field-note" id="timer-preset-note" hidden></p>
+            <button type="button" class="btn btn-amber-soft btn-sm btn-block" id="btn-nuts-safe" hidden style="margin-top:8px;">
+              استخدم 150°م / 10د
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. الأجزاء والاستخدام -->
+      <section class="view" id="view-parts" data-view="parts" hidden aria-labelledby="parts-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="parts-heading" class="section-title">الأجزاء والاستخدام</h1>
+            <p class="section-subtitle">تعرف على أجزاء MAR-711 الـ 12 وخطوات أول تشغيل ونصائح القرمشة.</p>
+          </div>
+        </div>
+        <div id="parts-container"></div>
+      </section>
+
+      <!-- 5. التنظيف والصيانة -->
+      <section class="view" id="view-cleaning" data-view="cleaning" hidden aria-labelledby="cleaning-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="cleaning-heading" class="section-title">التنظيف والصيانة</h1>
+            <p class="section-subtitle">قوائم متابعة يومية تُحفظ تلقائياً في جهازك للحفاظ على طلاء منع الالتصاق.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-cleaning">
+            إعادة ضبط ليوم جديد
+          </button>
+        </div>
+        <div id="cleaning-container"></div>
+      </section>
+
+      <!-- 6. حل الأعطال -->
+      <section class="view" id="view-troubleshooting" data-view="troubleshooting" hidden aria-labelledby="trouble-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="trouble-heading" class="section-title">معالج حل الأعطال</h1>
+            <p class="section-subtitle">اختر المشكلة التي تواجهها لعرض الأسباب المحتملة والحل العملي خطوة بخطوة.</p>
+          </div>
+        </div>
+        <div id="troubleshooting-container"></div>
+      </section>
+
+      <!-- 7. السلامة والضمان والدعم -->
+      <section class="view" id="view-support" data-view="support" hidden aria-labelledby="support-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="support-heading" class="section-title">السلامة والضمان والدعم</h1>
+            <p class="section-subtitle">إرشادات الأمان الأساسية وقنوات التواصل الرسمية مع سوناي.</p>
+          </div>
+        </div>
+        <div id="support-container"></div>
+      </section>
+
+      <!-- 8. مساعد Gemini -->
+      <section class="view" id="view-gemini" data-view="gemini" hidden aria-labelledby="gemini-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="gemini-heading" class="section-title">مساعد Gemini الذكي</h1>
+            <p class="section-subtitle">برومبت جاهز محمّل بمواصفات قلايتك سوناي MAR-711 لتسأل Gemini عن أي وصفة أو ضبط.</p>
+          </div>
+        </div>
+        <div id="gemini-container"></div>
+      </section>
+
+      <!-- تذييل حقوق الملكية -->
+      <footer class="app-footer">
+        <p id="footer-copyright" class="footer-copy">
+          © 2026 جميع الحقوق محفوظة للمطور محمد مصباح |
+          <a href="https://mespah.com" target="_blank" rel="noopener noreferrer" class="footer-link">mespah.com</a>
+        </p>
+        <div class="footer-badge-wrap">
+          <span class="powered-badge">
+            <span class="powered-dot" aria-hidden="true"></span>
+            Powered by Google
+          </span>
+        </div>
+        <p class="footer-disclaimer">
+          دليل تفاعلي غير رسمي مأخوذ من كتالوج الجهاز الرسمي. للاستفسار الرسمي أو الضمان تواصل مع دعم سوناي.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- شريط التبويبات السفلي للجوال -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل السفلي">
+    <!-- تُبنى ديناميكياً من app.js -->
+  </nav>
+
+  <!-- Toast للإشعارات السريعة (مثل نسخ برومبت Gemini) -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

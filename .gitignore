@@ -1,0 +1,27 @@
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# مجلدات المحرر
+.vscode/
+.idea/
+
+# السجلات والملفات المؤقتة
+*.log
+*.tmp
+*.bak
+
+# ملفات البيئة والحزم
+.env
+.env.*
+node_modules/
+dist/
+
+# مجلدات الخام والمصادر غير المنشورة
+Source/
+raw/
+
+# لقطات المشروع المولدة للمشاركة
+project-snapshot.md
+

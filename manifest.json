@@ -1,0 +1,58 @@
+{
+  "name": "دليل قلاية سوناي MAR-711 الهوائية",
+  "short_name": "سوناي MAR-711",
+  "description": "مساعد مطبخ ودليل استخدام تفاعلي لقلاية سوناي الهوائية Cook Master Pro Digital (MAR-711) بسعة 7 لتر و2000 واط — يعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#121110",
+  "theme_color": "#121110",
+  "categories": ["food", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "دليل الطهي التفاعلي",
+      "short_name": "دليل الطهي",
+      "url": "./#cooking"
+    },
+    {
+      "name": "المؤقت الذكي",
+      "short_name": "المؤقت",
+      "url": "./#timer"
+    }
+  ]
+}
